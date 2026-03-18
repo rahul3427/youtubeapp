@@ -48,9 +48,10 @@ function App() {
   // Local playback state to avoid jumpiness
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // Initialize Socket connection
+  // Initialize Socket using environment variable for deployment
   useEffect(() => {
-    const newSocket = io(SOCKET_SERVER_URL, {
+    const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
+    const newSocket = io(backendUrl, {
       autoConnect: false
     });
     setSocket(newSocket);
@@ -262,7 +263,8 @@ function App() {
       
       setIsSearching(true);
       try {
-        const res = await fetch(`http://localhost:3001/api/search?q=${encodeURIComponent(searchInput)}`);
+        const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
+        const res = await fetch(`${backendUrl}/api/search?q=${encodeURIComponent(searchInput)}`);
         const data = await res.json();
         setSearchResults(data);
         setShowDropdown(true);
