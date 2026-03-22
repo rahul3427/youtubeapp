@@ -6,7 +6,7 @@ import { extractYouTubeId, fetchVideoDetails } from './utils';
 import './index.css';
 
 // URL to the local backend
-const SOCKET_SERVER_URL = 'http://localhost:3001';
+const SOCKET_SERVER_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
